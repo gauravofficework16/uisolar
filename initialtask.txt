@@ -1,0 +1,58 @@
+Create a React application which a great creativity of effects ,responsiveneesss in ui. 
+
+Application : This will be a user interface page where we will have 5 cards which redirects to 5 different deployed websites . 
+
+
+Create a responsive React UI featuring 5 creatively animated cards. Each card should serve as a link to a different external website. Use modern CSS techniques for hover effects and ensure the layout works perfectly on all screen sizes
+
+when user click on card in new tab he will be redirected to that website. 
+
+As of now keep placeholder for link and use dummy details to have on card. 
+
+Follow the following color code : ## COLOR SYSTEM (MANDATORY)
+
+Primary Colors:
+
+-solar-red: #cd001e (main brand color)
+
+trust-blue: #0a1428 (dependability)
+
+Secondary Colors:
+
+highlight-blue: #0d133a
+
+light-blue: #142350
+
+* powder-blue: #c3dcfa
+
+grey: #ебебеб
+
+dark-red: #870000
+
+light-red: #f50028
+
+* white: #ffffff
+
+Usage Rules:
+
+* Primary red on white/grey/powder-blue backgrounds
+
+Never place red elements on red backgrounds
+
+* White text on trust-blue or dark backgrounds
+
+Maintain high contrast for accessibility
+
+##TYPOGRAPHY
+
+Primary (use in order of preference):
+
+1. Degular Display Semi-Bold: headings (sentence case)
+
+2. Degular Bold: subheadings (sentence case)
+
+3. Degular Medium: body text (sentence case)
+
+Fallback:
+
+-Montserrat (Bold/Medium/Regular) when Degular unavailable

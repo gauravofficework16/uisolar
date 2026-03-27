@@ -1,0 +1,151 @@
+/* ====================
+   COLOR SYSTEM
+   ==================== */
+:root {
+  --solar-red: #cd001e;
+  --trust-blue: #0a1428;
+  --highlight-blue: #0d133a;
+  --light-blue: #142350;
+  --powder-blue: #c3dcfa;
+  --grey: #ebebeb;
+  --dark-red: #870000;
+  --light-red: #f50028;
+  --white: #ffffff;
+
+  --font-family-primary: 'Degular Display', 'Montserrat', sans-serif;
+  --font-family-secondary: 'Degular', 'Montserrat', sans-serif;
+}
+
+/* ====================
+   RESET & BASE
+   ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family-secondary), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--trust-blue) 0%, var(--highlight-blue) 50%, #0a0f20 100%);
+  color: var(--white);
+  line-height: 1.5;
+}
+
+/* ====================
+   APP LAYOUT - SINGLE VIEW
+   ==================== */
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2vh 3vw;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 1.5vh 0;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-family: var(--font-family-primary);
+  font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--solar-red);
+  letter-spacing: 3px;
+  text-shadow: 0 0 30px rgba(205, 0, 30, 0.4);
+  margin-bottom: 0.5vh;
+}
+
+.header p {
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  color: var(--powder-blue);
+  opacity: 0.8;
+}
+
+/* Cards Grid */
+.cards-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+  padding: 1.5vh 0;
+  align-items: stretch;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1vh 0;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(195, 220, 250, 0.1);
+}
+
+.footer p {
+  font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+  color: var(--powder-blue);
+  opacity: 0.5;
+}
+
+/* ====================
+   RESPONSIVE
+   ==================== */
+
+/* Tablet - 2 rows */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+}
+
+/* Mobile - stack */
+@media (max-width: 640px) {
+  .app {
+    padding: 1vh 2vw;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header p {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+}
+
+/* ====================
+   ANIMATIONS
+   ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
