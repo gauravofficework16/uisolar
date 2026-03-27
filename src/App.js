@@ -1,15 +1,38 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Card from './components/Card';
 import { cardsData } from './data/cardsData';
 import './styles/global.css';
 
 function App() {
+  const [theme, setTheme] = useState('dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
     <div className="app">
       {/* Header */}
       <header className="header">
-        <h1>UISOLAR</h1>
-        <p>Hover on a card to explore — click to visit</p>
+        <div className="header-content">
+          <h1>UISOLAR</h1>
+          <p>Hover on a card to explore — click to visit</p>
+        </div>
+
+        {/* Theme Toggle */}
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          <div className="toggle-knob">
+            {theme === 'dark' ? '🌙' : '☀️'}
+          </div>
+        </button>
       </header>
 
       {/* Cards */}

@@ -1,7 +1,8 @@
 /* ====================
-   COLOR SYSTEM
+   COLOR SYSTEM — DARK MODE (default)
    ==================== */
 :root {
+  /* Brand Colors (mandatory) */
   --solar-red: #cd001e;
   --trust-blue: #0a1428;
   --highlight-blue: #0d133a;
@@ -12,8 +13,42 @@
   --light-red: #f50028;
   --white: #ffffff;
 
-  --font-family-primary: 'Degular Display', 'Montserrat', sans-serif;
-  --font-family-secondary: 'Degular', 'Montserrat', sans-serif;
+  /* Theme-aware tokens — DARK */
+  --bg-primary: linear-gradient(135deg, #0a1428 0%, #0d133a 50%, #0a0f20 100%);
+  --bg-card: linear-gradient(160deg, #142350 0%, #0d133a 100%);
+  --bg-card-overlay: rgba(205, 0, 30, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #c3dcfa;
+  --text-muted: rgba(195, 220, 250, 0.6);
+  --border-card: rgba(195, 220, 250, 0.15);
+  --border-subtle: rgba(195, 220, 250, 0.1);
+  --shadow-glow: rgba(205, 0, 30, 0.3);
+  --shadow-glow-strong: rgba(205, 0, 30, 0.5);
+  --cursor-glow: rgba(205, 0, 30, 0.15);
+
+  /* Typography */
+  --font-primary: 'Degular Display', 'Montserrat', sans-serif;
+  --font-secondary: 'Degular', 'Montserrat', sans-serif;
+
+  /* Transitions */
+  --transition-theme: background 0.6s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ====================
+   LIGHT MODE
+   ==================== */
+[data-theme="light"] {
+  --bg-primary: linear-gradient(135deg, #f0f4fa 0%, #e4ecf7 50%, #dce6f4 100%);
+  --bg-card: linear-gradient(160deg, #ffffff 0%, #f0f4fa 100%);
+  --bg-card-overlay: rgba(205, 0, 30, 0.04);
+  --text-primary: #0a1428;
+  --text-secondary: #142350;
+  --text-muted: rgba(10, 20, 40, 0.5);
+  --border-card: rgba(10, 20, 40, 0.12);
+  --border-subtle: rgba(10, 20, 40, 0.08);
+  --shadow-glow: rgba(205, 0, 30, 0.2);
+  --shadow-glow-strong: rgba(205, 0, 30, 0.35);
+  --cursor-glow: rgba(205, 0, 30, 0.08);
 }
 
 /* ====================
@@ -31,14 +66,18 @@ html, body, #root {
 }
 
 body {
-  font-family: var(--font-family-secondary), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, var(--trust-blue) 0%, var(--highlight-blue) 50%, #0a0f20 100%);
-  color: var(--white);
+  font-family: var(--font-secondary), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   line-height: 1.5;
+  cursor: auto;
+  transition: var(--transition-theme);
 }
 
+/* Custom cursor removed — using default cursor */
+
 /* ====================
-   APP LAYOUT - SINGLE VIEW
+   APP LAYOUT — SINGLE VIEW
    ==================== */
 .app {
   height: 100vh;
@@ -46,32 +85,87 @@ body {
   flex-direction: column;
   padding: 2vh 3vw;
   overflow: hidden;
+  position: relative;
 }
 
-/* Header */
+/* ====================
+   HEADER
+   ==================== */
 .header {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 1.5vh 0;
   flex-shrink: 0;
+  position: relative;
+}
+
+.header-content {
+  text-align: center;
 }
 
 .header h1 {
-  font-family: var(--font-family-primary);
+  font-family: var(--font-primary);
   font-size: clamp(1.5rem, 3.5vw, 2.8rem);
   font-weight: 700;
   color: var(--solar-red);
   letter-spacing: 3px;
   text-shadow: 0 0 30px rgba(205, 0, 30, 0.4);
-  margin-bottom: 0.5vh;
+  margin-bottom: 0.3vh;
+  transition: text-shadow 0.4s ease;
 }
 
 .header p {
   font-size: clamp(0.75rem, 1.2vw, 1rem);
-  color: var(--powder-blue);
+  color: var(--text-secondary);
   opacity: 0.8;
+  transition: color 0.4s ease;
 }
 
-/* Cards Grid */
+/* ====================
+   THEME TOGGLE
+   ==================== */
+.theme-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 28px;
+  border-radius: 14px;
+  border: 2px solid var(--border-card);
+  background: var(--bg-card);
+  cursor: none;
+  padding: 2px;
+  transition: var(--transition-theme);
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle:hover {
+  border-color: var(--solar-red);
+  box-shadow: 0 0 16px var(--shadow-glow);
+}
+
+.toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--solar-red);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+[data-theme="light"] .toggle-knob {
+  transform: translateX(28px);
+}
+
+/* ====================
+   CARDS GRID
+   ==================== */
 .cards-grid {
   flex: 1;
   display: grid;
@@ -81,25 +175,25 @@ body {
   align-items: stretch;
 }
 
-/* Footer */
+/* ====================
+   FOOTER
+   ==================== */
 .footer {
   text-align: center;
   padding: 1vh 0;
   flex-shrink: 0;
-  border-top: 1px solid rgba(195, 220, 250, 0.1);
+  border-top: 1px solid var(--border-subtle);
+  transition: border-color 0.4s ease;
 }
 
 .footer p {
   font-size: clamp(0.6rem, 0.9vw, 0.8rem);
-  color: var(--powder-blue);
-  opacity: 0.5;
+  color: var(--text-muted);
 }
 
 /* ====================
    RESPONSIVE
    ==================== */
-
-/* Tablet - 2 rows */
 @media (max-width: 1024px) {
   .cards-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -108,7 +202,6 @@ body {
   }
 }
 
-/* Mobile - stack */
 @media (max-width: 640px) {
   .app {
     padding: 1vh 2vw;
@@ -125,6 +218,29 @@ body {
 
   .header p {
     font-size: 0.7rem;
+  }
+
+  /* Disable custom cursor on touch devices */
+  body {
+    cursor: auto;
+  }
+
+  .cursor-dot,
+  .cursor-glow,
+  .cursor-trail {
+    display: none !important;
+  }
+
+  .theme-toggle {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    margin-top: 0.5rem;
+  }
+
+  .header {
+    flex-direction: column;
   }
 }
 
@@ -148,4 +264,9 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }

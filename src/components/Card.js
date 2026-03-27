@@ -1,9 +1,13 @@
 import React from 'react';
 import '../styles/Card.css';
 
-const Card = ({ icon, title, description, backText, link, tag }) => {
+const Card = ({ icon, title, description, backText, link, tag, onMouseEnter, onMouseLeave }) => {
   return (
-    <div className="flip-card">
+    <div
+      className="flip-card"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
       <div className="flip-card-inner">
         {/* FRONT */}
         <div className="card-front">
